@@ -50,7 +50,7 @@ nav .links a:hover{color:var(--ink);background:var(--card)}
 .hero .r{background:var(--mint);color:var(--onmint);display:flex;align-items:center;justify-content:center;padding:48px clamp(16px,4vw,48px);position:relative;overflow:hidden}
 .hero .r::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#0a0a0a22 1.2px,transparent 1.2px);background-size:22px 22px}
 .stack-vis{position:relative;width:min(440px,100%)}
-.photo{width:150px;aspect-ratio:141/182;object-fit:cover;border-radius:16px;border:4px solid #0a0a0a;display:block;box-shadow:10px 10px 0 #0a0a0a;position:relative;z-index:2;margin-left:auto;margin-bottom:-60px;margin-right:16px}
+.photo{width:150px;aspect-ratio:410/530;object-fit:cover;border-radius:16px;border:4px solid #0a0a0a;display:block;box-shadow:10px 10px 0 #0a0a0a;position:relative;z-index:2;margin-left:auto;margin-bottom:-60px;margin-right:16px}
 .term{background:#0a0a0a;color:#e8e8e8;border-radius:14px;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;box-shadow:0 24px 60px #0a0a0a40;overflow:hidden}
 .term .bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid #222}
 .term .bar i{width:11px;height:11px;border-radius:50%;background:#333}
@@ -202,28 +202,29 @@ Accesibilidad corregida: <span class="k">262 campos</span>
   <div class="pgrid">
     <article class="proj big">
       <div>
-        <div class="kind">Proyecto de tesis · Universidad Continental · 2026</div>
-        <h3 style="font-size:clamp(24px,3vw,32px)">GleyforGym: sistema web con IA para gestionar un gimnasio</h3>
-        <p>Sistema real para el gimnasio GLEYFORGYM: clientes, membresías, pagos, asistencias, inventario, ventas y progreso físico, con rutinas y planes nutricionales generados por un motor de recomendación.</p>
+        <div class="kind">Proyecto de tesis · Desarrollo individual · 2026</div>
+        <h3 style="font-size:clamp(24px,3vw,32px)">GleyforGym: sistema integral de gestión para gimnasios</h3>
+        <p>Diseñé y desarrollé solo el sistema completo, con backend en Python/FastAPI sobre PostgreSQL y frontend en React.</p>
         <ul>
-          <li>API REST con FastAPI y SQLAlchemy sobre PostgreSQL, con más de 20 módulos de rutas.</li>
-          <li>Panel de administración en React + Vite y app móvil complementaria en Flutter.</li>
-          <li>Autenticación JWT con bcrypt, control de roles, auditoría y límite de peticiones.</li>
-          <li>Facturación electrónica (UBL y firma digital) y reportes en Excel.</li>
-          <li>Más de 200 pruebas con pytest y pruebas de frontend con Vitest, analizado con SonarQube.</li>
-          <li>Contenedores Docker y despliegue en Render.</li>
+          <li>Facturación electrónica con integración propia y directa a los servicios web de SUNAT, sin intermediarios: boletas y notas de crédito con XML UBL 2.1, firma digital XMLDSig, envío SOAP con WS-Security y código QR oficial, verificada de punta a punta en el ambiente real de SUNAT.</li>
+          <li>Rutinas y planes nutricionales generados con la API de Claude (Anthropic), con reglas de restricciones médicas y revisión humana antes de aprobar cada recomendación de la IA.</li>
+          <li>Módulo de comercio completo: inventario, compras y ventas con lector de código de barras.</li>
+          <li>Control de acceso basado en roles (RBAC), auditoría y trazabilidad de operaciones.</li>
+          <li>Reportes operativos y financieros con exportación a Excel y CSV.</li>
+          <li>Más de 450 pruebas automatizadas (pytest y Vitest), integración continua con GitHub Actions y despliegue con Docker.</li>
         </ul>
-        <div class="chips"><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">PostgreSQL</span><span class="chip">Flutter</span><span class="chip">IA</span><span class="chip">Docker</span><span class="chip">Render</span></div>
+        <div class="chips"><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">PostgreSQL</span><span class="chip">Claude API</span><span class="chip">SUNAT</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span></div>
         <div class="btns" style="margin-top:20px"><a class="btn p" style="background:#0a0a0a;color:#b8f5d0;border-color:#0a0a0a" href="https://github.com/KeenGuerra/GleyforGymInvestigacion" target="_blank" rel="noopener">Ver código</a><a class="btn" style="border-color:#0a0a0a;color:#0a0a0a" href="https://gleyforgym-frontend.onrender.com" target="_blank" rel="noopener">Ver demo</a></div>
       </div>
       <div class="arch" aria-label="Arquitectura del proyecto">
-        <span class="lbl">Clientes</span>
-        <div class="row"><div class="box"><b>Panel web</b>React + Vite</div><div class="box"><b>Móvil</b>Flutter</div></div>
+        <div class="row"><div class="box" style="text-align:center"><b style="font-size:40px">450+</b>pruebas automatizadas</div><div class="box" style="text-align:center"><b style="font-size:40px">0</b>intermediarios con SUNAT</div></div>
+        <span class="lbl">Cliente</span>
+        <div class="row"><div class="box"><b>Panel web</b>React</div></div>
         <span class="lbl">Servidor</span>
-        <div class="row"><div class="box"><b>API REST</b>FastAPI · JWT · roles · auditoría</div></div>
-        <div class="row"><div class="box"><b>Motor IA</b>Rutinas y nutrición</div><div class="box"><b>Facturación</b>UBL · firma digital</div></div>
-        <span class="lbl">Datos y servicios</span>
-        <div class="row"><div class="box"><b>PostgreSQL</b>SQLAlchemy</div><div class="box"><b>Cloudinary</b>Multimedia</div><div class="box"><b>Render</b>Docker</div></div>
+        <div class="row"><div class="box"><b>API REST</b>FastAPI · RBAC · auditoría</div></div>
+        <div class="row"><div class="box"><b>IA</b>Claude API + revisión humana</div><div class="box"><b>SUNAT</b>UBL 2.1 · XMLDSig · SOAP</div></div>
+        <span class="lbl">Datos y despliegue</span>
+        <div class="row"><div class="box"><b>PostgreSQL</b>SQLAlchemy</div><div class="box"><b>Docker</b>GitHub Actions</div></div>
       </div>
     </article>
     <div id="plist" style="display:contents"></div>
@@ -267,7 +268,6 @@ const projs=[
  ['Equipo de 5 · Backend · Taller de Proyectos 1','AMIVI: detección de baches con IA','App móvil de inspección vial que detecta y clasifica baches desde la cámara con un modelo MobileNetV2 (95% de accuracy en 3 niveles de daño), los registra con geolocalización y usa Grad-CAM para explicar cada resultado. Arquitectura hexagonal en Flutter. Fui el desarrollador backend.',['Flutter','Dart','TensorFlow Lite','Python','Arquitectura hexagonal'],'https://github.com/Nela1901/AMIVI'],
  ['Equipo · Unity 3D · 2026','Disaster Ready: simulación de sismos','Simulación educativa en primera persona sobre cómo actuar ante un sismo en una vivienda de Huancayo: preparar la mochila, protegerse y evacuar. Alineada a los ODS 11 y 13.',['Unity','C#','URP','Input System'],'https://github.com/RicardoF1/DisasterReady'],
  ['App móvil · 2026','App de fuerza de ventas para microfinanzas','App para asesores de negocio en campo: cartera de clientes, solicitudes de crédito, rutas de visita y captura de documentos, con arquitectura MVVM y modo sin conexión.',['Flutter','Dart','Riverpod','Supabase','Google Maps'],'https://github.com/KeenGuerra/KeenGuerra_AppFuerzaVentas'],
- ['Web full stack · 2026','TaskFlow: gestor de tareas Kanban','Tablero Kanban colaborativo con frontend en Angular y API en FastAPI sobre Firebase Firestore, que funciona con una base simulada si no hay credenciales.',['Angular','FastAPI','Firebase','TypeScript'],'https://github.com/KeenGuerra/proyecto-ing-web'],
  ['Videojuego · Unity 2D · 2026','TheDim','Juego de plataformas 2D donde las palabras en inglés encienden la luz: aprender vocabulario mientras se avanza por los niveles.',['Unity','C#'],'https://github.com/KeenGuerra/TheDim'],
  ['Escritorio · Equipo · 2025','ToDoList de escritorio','Gestor de tareas con usuarios, etiquetas y recordatorios, hecho en Python con PySide6 y SQLAlchemy, con pruebas unitarias y análisis con Pylint y Flake8.',['Python','PySide6','SQLAlchemy','Pruebas'],'https://github.com/Nela1901/ToDoList']
 ];
@@ -283,6 +283,7 @@ const skills=[
 ];
 document.getElementById('skills').innerHTML=skills.map(([t,l])=>`<div class="sk"><h3>${t}</h3><div class="chips">${l.map(s=>`<span class="chip">${s}</span>`).join('')}</div></div>`).join('');
 const certs=[
+ ['AWS Technical Essentials','Amazon Web Services, 2026'],
  ['Desarrollo Web con React','Udemy, 2026'],
  ['Desarrollo de aplicaciones con Angular','Udemy, 2026'],
  ['IA Generativa aplicada al desarrollo de software','Udemy, 2026'],
